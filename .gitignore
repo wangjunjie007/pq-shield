@@ -1,0 +1,9 @@
+node_modules/
+contracts/artifacts/
+contracts/cache/
+*.log
+.env
+.env.*
+*key*.json
+*.muse-github-snapshot-sync.json
+.DS_Store
