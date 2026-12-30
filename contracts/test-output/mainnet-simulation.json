@@ -1,0 +1,40 @@
+{
+  "rpc": "https://rpc.xlayer.tech",
+  "registrySimAddr": "0x1111111111111111111111111111111111111111",
+  "sbtSimAddr": "0x2222222222222222222222222222222222222222",
+  "ownerSimAddr": "0x3333333333333333333333333333333333333333",
+  "tests": {
+    "register_valid": {
+      "outcome": "success",
+      "result": "0x",
+      "gasEstimate": 290559
+    },
+    "register_tampered": {
+      "outcome": "revert:InvalidPQSignature()"
+    },
+    "anchor_valid": {
+      "outcome": "success",
+      "result": "0x",
+      "gasEstimate": 237911
+    },
+    "anchor_tampered": {
+      "outcome": "revert:InvalidPQSignature()"
+    },
+    "anchor_wrong_key": {
+      "outcome": "revert:PubKeyMismatch()"
+    },
+    "verifyPQ_valid": {
+      "outcome": "returned",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "verifyPQ_tampered": {
+      "outcome": "returned",
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "chainId": 196,
+  "blockNumber": 79867580,
+  "pkBytes": 1952,
+  "pkHash": "0x0b660f8df5e45f29282144ed5feb443c4cabf737b47a4c97d8dbe8ef7ae4ac0a",
+  "policyHash": "0xa2efa659bc4b5f849a16e023cb3d26620ba15c34d88ddb5d86ed41323d109cc4"
+}

@@ -1,0 +1,16 @@
+
+
+  PQShield (local logic, mock verifier etched at precompile)
+    ✔ verifyPQ is fail-closed on garbage lengths and invalid sigs (41ms)
+    registerVault gasUsed (mock verifier): 241543
+    ✔ registerVault succeeds with a valid sig, stores only the hash, mints SBT (209ms)
+    ✔ registerVault reverts on invalid sig and on double registration (59ms)
+    anchorPolicy gasUsed (mock verifier): 144673
+    ✔ anchorPolicy succeeds with valid sig and updates SBT metadata live
+    ✔ anchorPolicy reverts: replay, wrong key, tampered sig, other owner, unregistered
+    ✔ SBT is soulbound and mint is registry-only
+    ✔ verifyPQ returns false (fail-closed) when the precompile is absent
+
+
+  7 passing (2s)
+
