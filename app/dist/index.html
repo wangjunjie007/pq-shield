@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <title>PQ Shield — Post-Quantum Vault for X Layer</title>
+  <meta name="description" content="Check an EVM address for quantum exposure, sign a vault policy locally and verify it on X Layer mainnet." />
+  <script type="module" crossorigin src="./assets/index-B1I88KxI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CyJnAw9B.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8.5 3v6c0 5-3.8 9-8.5 11-4.7-2-8.5-6-8.5-11V5Z"/><path d="m8.5 11.5 2.3 2.3 4.9-5"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+      <symbol id="key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4l-7.5 7.5V21H6l1-1v-2h2v-2h3Z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+      <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M2 12h5l2.5-4 4 8 2.5-4h6"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12s4-7 10.5-7 10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15-1 5 5-1L20 7a2.8 2.8 0 0 0-4-4Zm10-10 4 4M12 21h9"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 10V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2M3 8V7a2 2 0 0 1 1.5-2L16 2v4"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5Z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="warning" viewBox="0 0 24 24"><path d="M12 5v9m0 4v1"/></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10m4.5-7v4"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 38 42" fill="none" aria-hidden="true">
+          <defs><linearGradient id="brand-ink" x2=".9" y2="1"><stop stop-color="#9cf0ff"/><stop offset=".5" stop-color="#469cff"/><stop offset="1" stop-color="#9471ff"/></linearGradient></defs>
+          <path fill="url(#brand-ink)" fill-rule="evenodd" d="M19 0 37 6v11c0 11-8 20-18 25C9 37 1 28 1 17V6Zm0 5L6 9.5V17c0 8.5 6 15 13 19.5 7-4.5 13-11 13-19.5V9.5Z"/>
+          <path d="m11 19 5.5 5.5L27 14" stroke="url(#brand-ink)" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        PQ Shield
+      </div>
+      <div class="topbar-right">
+        <span class="network"><span class="dot"></span><span id="netLabel" data-i18n="net">X Layer Mainnet</span><span class="chain">196</span></span>
+        <button id="langToggle" class="ghost-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span lang="zh-CN">中文</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="brandSub">Post-quantum vault</div>
+        <h1><span data-i18n="heroTitle">Know your quantum risk.</span><br/><span class="accent" data-i18n="heroAccent">Go post-quantum.</span></h1>
+        <p class="hero-sub" data-i18n="heroSub">Check any EVM address in 3 minutes. Sign a vault policy locally and verify it on X Layer mainnet.</p>
+        <div class="hero-badges">
+          <span><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>ML-DSA-65 · FIPS 204</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span data-i18n="badgeKeys">Local keys</span></span>
+          <span><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span data-i18n="badgeVerify">Mainnet verification</span></span>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 600 390" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="0" x2=".85" y2="1">
+            <stop stop-color="#346aff"/><stop offset=".22" stop-color="#aeffff"/><stop offset=".39" stop-color="#50b7ff"/>
+            <stop offset=".63" stop-color="#2858fc"/><stop offset=".85" stop-color="#bba9ff"/><stop offset="1" stop-color="#573dee"/>
+          </linearGradient>
+          <linearGradient id="glass" x1=".1" y1="0" x2=".68" y2="1">
+            <stop stop-color="#438eff"/><stop offset=".28" stop-color="#133c9d"/><stop offset=".6" stop-color="#0c1c59"/><stop offset="1" stop-color="#3b2caa"/>
+          </linearGradient>
+          <linearGradient id="glint" x2=".9" y2=".3">
+            <stop stop-color="#7feaff"/><stop offset=".5" stop-color="#f6fcff"/><stop offset="1" stop-color="#adbbff"/>
+          </linearGradient>
+          <radialGradient id="aura">
+            <stop stop-color="#3170ff" stop-opacity=".55"/><stop offset="1" stop-color="#214eff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="star">
+            <stop stop-color="white"/><stop offset=".14" stop-color="#aef5ff"/><stop offset=".32" stop-color="#376bff" stop-opacity=".9"/><stop offset="1" stop-color="#2589ff" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="lattice" width="40" height="24" patternUnits="userSpaceOnUse">
+            <path d="m0 0 40 24M40 0 0 24" stroke="#7dcaff" stroke-opacity=".23" stroke-width=".7"/>
+            <circle cx="20" cy="12" r="1.3" fill="#94e2ff" fill-opacity=".65"/>
+          </pattern>
+          <path id="outline" d="M300 47 413 90v74q0 97-113 158-113-61-113-158V90Z"/>
+          <path id="tick" d="m248 174 34 34 69-71" stroke-linejoin="round"/>
+          <g id="spark"><circle r="18" fill="url(#star)"/><circle r="2.3" fill="#e1fbff"/></g>
+          <g id="orbit">
+            <ellipse cx="300" cy="193" rx="262" ry="85" stroke="url(#rim)" stroke-opacity=".52"/>
+            <ellipse cx="300" cy="193" rx="281" ry="94" stroke="#7aaaff" stroke-opacity=".35" stroke-dasharray="2 6"/>
+            <use href="#spark" x="62" y="157"/><use href="#spark" x="502" y="247"/>
+          </g>
+        </defs>
+        <ellipse cx="300" cy="196" rx="297" ry="195" fill="url(#aura)"/>
+        <g stroke="#488aff" opacity=".35">
+          <circle cx="300" cy="193" r="165" stroke-dasharray="1 9" stroke-width="3"/>
+          <circle cx="300" cy="193" r="150"/>
+          <path d="m83 193h434M300 9v368M130 23l340 340M130 363 470 23" stroke-dasharray="3 8"/>
+        </g>
+        <use href="#orbit" transform="rotate(-19 300 193)"/>
+        <use href="#orbit" transform="rotate(20 300 193)" opacity=".65"/>
+        <g stroke="url(#rim)" stroke-linejoin="round">
+          <use href="#outline" stroke-width="28" opacity=".09"/>
+          <use href="#outline" stroke-width="13" opacity=".45"/>
+          <use href="#outline" stroke-width="6" fill="url(#glass)"/>
+          <use href="#outline" transform="translate(300 185) scale(.91) translate(-300 -185)" stroke-width="2" fill="#09183e" fill-opacity=".36"/>
+          <use href="#outline" transform="translate(300 185) scale(.86) translate(-300 -185)" fill="url(#lattice)" opacity=".7"/>
+        </g>
+        <path d="M300 51 190 93v75q0 92 110 150Z" fill="#76dfff" opacity=".11"/>
+        <path d="m300 51-91 52 91 57 110-67Z" fill="#8adbff" opacity=".14"/>
+        <path d="M300 318 201 218l99 22 99-22Z" fill="#937aff" opacity=".18"/>
+        <path d="m190 93 110 67 110-67M201 218l99 22 99-22M300 51v267" stroke="#98c6ff" stroke-opacity=".34"/>
+        <use href="#tick" stroke="#538aff" stroke-width="38" opacity=".22"/>
+        <use href="#tick" stroke="#6ebbff" stroke-width="24" opacity=".43"/>
+        <use href="#tick" stroke="#365df9" stroke-width="17" y="5"/>
+        <use href="#tick" stroke="url(#glint)" stroke-width="16"/>
+        <g class="sparks">
+          <use href="#spark" x="188" y="90"/><use href="#spark" x="386" y="242"/>
+          <use href="#spark" x="300" y="322"/><use href="#spark" x="458" y="91"/><use href="#spark" x="126" y="245"/>
+        </g>
+        <ellipse cx="300" cy="349" rx="146" ry="15" fill="url(#aura)"/>
+        <ellipse cx="300" cy="349" rx="106" ry="5" fill="url(#star)" opacity=".65"/>
+      </svg>
+    </section>
+
+    <nav class="steps" aria-label="Vault workflow">
+      <a href="#step-checkup" aria-current="step">
+        <span class="node"><span>01</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+        <span data-i18n="nav1">Checkup</span>
+      </a>
+      <a href="#step-keys">
+        <span class="node"><span>02</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+        <span data-i18n="nav2">Keys</span>
+      </a>
+      <a href="#step-sign">
+        <span class="node"><span>03</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+        <span data-i18n="nav3">Sign</span>
+      </a>
+      <a href="#step-verify">
+        <span class="node"><span>04</span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+        <span data-i18n="nav4">Verify</span>
+      </a>
+      <a href="#step-anchor">
+        <span class="node"><span>05</span><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></span>
+        <span data-i18n="nav5">Anchor</span>
+      </a>
+    </nav>
+
+    <section class="card" id="step-checkup" aria-labelledby="title-checkup">
+      <div class="step-head">
+        <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#scan"/></svg></span>
+        <div>
+          <div class="step-no"><span data-i18n="step">Step</span> 01</div>
+          <h2 id="title-checkup" data-i18n="s1Title">Quantum risk checkup</h2>
+        </div>
+        <span class="step-tag"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span data-i18n="s1Tag">Read-only · No signature or approval</span></span>
+      </div>
+      <p class="card-desc" data-i18n="s1Desc">Enter an EVM address to measure quantum exposure using public X Layer data. Signals we can’t measure are marked unknown and excluded from the score.</p>
+      <form class="address-form">
+        <label class="address-field">
+          <svg class="icon" aria-hidden="true"><use href="#wallet"/></svg>
+          <span class="sr-only" data-i18n="addr">EVM wallet address</span>
+          <input id="addrInput" placeholder="0x… EVM address" aria-describedby="checkStatus" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </label>
+        <button id="checkBtn" type="submit" class="action">
+          <span data-i18n="s1Btn">Run checkup</span>
+          <span class="arrow"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+      </form>
+      <div id="checkStatus" class="status" role="status"></div>
+      <div id="checkResult" class="hidden result">
+        <div class="score-wrap">
+          <div class="gauge">
+            <div id="gaugeNum" class="gauge-num"></div>
+            <div class="gauge-label">QES · 0–100</div>
+          </div>
+          <div class="score-meta">
+            <div id="levelPill" class="level-pill" role="status"></div>
+            <div id="scoreFacts"></div>
+            <p class="fineprint" data-i18n="s1Fine">QES is a heuristic based on draft rules and public on-chain data, not a security audit.</p>
+          </div>
+        </div>
+        <table class="items-table">
+          <thead><tr>
+            <th scope="col" data-i18n="thSignal">Signal</th>
+            <th scope="col" data-i18n="thPoints">Points</th>
+            <th scope="col" data-i18n="thBasis">Basis</th>
+          </tr></thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="step-keys" aria-labelledby="title-keys">
+      <div class="step-head">
+        <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#key"/></svg></span>
+        <div>
+          <div class="step-no"><span data-i18n="step">Step</span> 02</div>
+          <h2 id="title-keys" data-i18n="s2Title">Generate your PQ vault key</h2>
+        </div>
+        <span class="step-tag"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><span>ML-DSA-65</span></span>
+      </div>
+      <p class="card-desc" data-i18n="s2Desc">Generate a key pair in this tab. The secret key stays in memory only. This page never uploads or saves it to disk. Losing it breaks signature continuity but does not put your assets at risk.</p>
+      <button id="keygenBtn" type="button" class="action"><svg class="icon" aria-hidden="true"><use href="#key"/></svg><span data-i18n="s2Btn">Generate PQ key pair</span></button>
+      <div id="keyResult" class="hidden result kv-block">
+        <div class="kv"><span data-i18n="kvPubHash">Public key hash (keccak256)</span><code id="pubHash"></code></div>
+        <div class="kv"><span data-i18n="kvSizes">Key sizes</span><code id="keySizes"></code></div>
+        <label class="checkline"><input type="checkbox" id="backupCheck" /><span data-i18n="s2Backup">I understand that closing this tab erases my secret key (demo build).</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-sign" aria-labelledby="title-sign">
+      <div class="step-head">
+        <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg></span>
+        <div>
+          <div class="step-no"><span data-i18n="step">Step</span> 03</div>
+          <h2 id="title-sign" data-i18n="s3Title">Sign the vault policy</h2>
+        </div>
+        <span class="step-tag"><span data-i18n="s3Tag">Declaration only · No on-chain enforcement</span></span>
+      </div>
+      <p class="card-desc" data-i18n="s3Desc">Edit the policy below. Your signature covers the exact text shown and serves as evidence of your declaration.</p>
+      <textarea id="policyText" aria-labelledby="title-sign" rows="6" spellcheck="false"></textarea>
+      <button id="signBtn" type="button" class="action" disabled><svg class="icon" aria-hidden="true"><use href="#pen"/></svg><span data-i18n="s3Btn">Sign with PQ key</span></button>
+      <span id="signStatus" class="status" role="status"></span>
+      <div id="signResult" class="hidden result kv-block">
+        <div class="kv"><span data-i18n="kvSigLen">Signature length</span><code id="sigLen"></code></div>
+        <div class="kv"><span data-i18n="kvSigHash">Signature hash (keccak256)</span><code id="sigHash"></code></div>
+        <div class="kv"><span data-i18n="kvLocalVerify">Local verification</span><code id="localVerify"></code></div>
+      </div>
+    </section>
+
+    <section class="card" id="step-verify" aria-labelledby="title-verify">
+      <div class="step-head">
+        <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg></span>
+        <div>
+          <div class="step-no"><span data-i18n="step">Step</span> 04</div>
+          <h2 id="title-verify" data-i18n="s4Title">Verify on X Layer mainnet</h2>
+        </div>
+        <span class="step-tag"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span data-i18n="s4Tag">Mainnet proof</span></span>
+      </div>
+      <p class="card-desc" data-i18n="s4Desc">Send your public key, signature and policy to the ML-DSA-65 precompile (0x786c…0100) with a read-only eth_call. Then change one byte of the signature and compare the two results. No wallet, transaction or gas required.</p>
+      <div class="verify-grid">
+        <div class="verify-box" data-state="pending">
+          <div class="vb-head">
+            <h3 data-i18n="validTitle">Genuine signature</h3>
+            <span class="vb-tag" data-i18n="validTag">Original</span>
+          </div>
+          <div class="verdict" role="status" aria-atomic="true">
+            <div class="signal">
+              <span class="seal"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg></span>
+            </div>
+            <div id="validResult" class="vb-result pending">Awaiting signature</div>
+            <code id="validRaw" class="vb-raw"></code>
+          </div>
+          <button id="verifyBtn" type="button" class="action" disabled><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span data-i18n="s4Btn">Verify on mainnet</span></button>
+        </div>
+        <div class="verify-box" data-state="pending">
+          <div class="vb-head">
+            <h3 data-i18n="tamperTitle">Tampered signature</h3>
+            <span class="vb-tag" data-i18n="tamperTag">1 byte changed</span>
+          </div>
+          <div class="verdict" role="status" aria-atomic="true">
+            <div class="signal">
+              <span class="seal"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg></span>
+            </div>
+            <div id="tamperResult" class="vb-result pending">Awaiting signature</div>
+            <code id="tamperRaw" class="vb-raw"></code>
+          </div>
+          <button id="tamperBtn" type="button" class="action" disabled><svg class="icon" aria-hidden="true"><use href="#wave"/></svg><span data-i18n="s4TamperBtn">Tamper &amp; re-verify</span></button>
+        </div>
+      </div>
+      <div id="verifyStatus" class="status" role="status"></div>
+    </section>
+
+    <section class="card" id="step-anchor" aria-labelledby="title-anchor">
+      <div class="step-head">
+        <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></span>
+        <div>
+          <div class="step-no"><span data-i18n="step">Step</span> 05</div>
+          <h2 id="title-anchor" data-i18n="s5Title">Anchor &amp; PQ SBT</h2>
+        </div>
+        <span class="step-tag"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span data-i18n="s5Tag">Live on mainnet</span></span>
+      </div>
+      <p class="card-desc" data-i18n="s5Desc">The PQ Shield Registry and its soulbound PQ Pioneer SBT are deployed on X Layer mainnet. Look up any address read-only, or connect a wallet to register this page's PQ key and anchor the signed policy. Every status below is read back from the chain — nothing is simulated.</p>
+      <div class="kv-block">
+        <div class="kv"><span>Registry</span><code><a class="chain-link" href="https://www.oklink.com/xlayer/address/0xD737eEA72d00F8516A78Eb97d00838EfC88A6cCD" target="_blank" rel="noopener">0xD737eEA72d00F8516A78Eb97d00838EfC88A6cCD</a></code></div>
+        <div class="kv"><span>PQ SBT</span><code><a class="chain-link" href="https://www.oklink.com/xlayer/address/0x2018Bba90213522554D62F01f91581726De9A8CE" target="_blank" rel="noopener">0x2018Bba90213522554D62F01f91581726De9A8CE</a></code></div>
+      </div>
+
+      <form class="address-form vault-form" novalidate>
+        <label class="address-field">
+          <svg class="icon" aria-hidden="true"><use href="#wave"/></svg>
+          <span class="sr-only" data-i18n="s5Addr">Address to look up</span>
+          <input id="vaultInput" type="text" autocomplete="off" spellcheck="false" placeholder="0x… EVM address">
+        </label>
+        <button id="vaultBtn" class="action" type="submit"><span data-i18n="s5LookupBtn">Load on-chain status</span></button>
+      </form>
+      <div id="vaultStatus" class="status" role="status"></div>
+      <div id="vaultResult" class="kv-block hidden">
+        <div class="kv"><span data-i18n="s5Registered">Registered</span><code id="vaultRegistered">—</code></div>
+        <div class="kv"><span data-i18n="s5RegBlock">Registration block</span><code id="vaultBlock">—</code></div>
+        <div class="kv"><span data-i18n="s5Anchors">Policy anchors</span><code id="vaultAnchors">—</code></div>
+        <div class="kv"><span data-i18n="s5LastPolicy">Last anchored policy hash</span><code id="vaultLastPolicy">—</code></div>
+        <div class="kv"><span data-i18n="s5Sbt">PQ SBT held</span><code id="vaultSbt">—</code></div>
+      </div>
+
+      <p class="card-desc key-warning" data-i18n="s5KeyWarn">This page's PQ key exists only in this tab's memory — refreshing loses it. Register before you refresh, and never treat this demo key as a long-term vault key.</p>
+      <div class="anchor-actions">
+        <button id="connectBtn" class="action" type="button"><span data-i18n="s5ConnectBtn">Connect wallet</span></button>
+        <button id="registerBtn" class="action" type="button" disabled><span data-i18n="s5RegisterBtn">Register PQ key (registerVault)</span></button>
+        <button id="anchorBtn" class="action" type="button" disabled><span data-i18n="s5Btn">Anchor current policy (anchorPolicy)</span></button>
+      </div>
+      <div id="walletStatus" class="status" role="status"></div>
+      <div id="anchorStatus" class="status" role="status"></div>
+    </section>
+    <footer class="footer">
+      <p data-i18n="footer">PQ Shield · Built for the X Layer × Pump.fun Post-Quantum Ecosystem Hackathon.</p>
+      <p data-i18n="disclaimer">Post-quantum verification applies at the contract level. Your wallet account still uses classical ECDSA.</p>
+    </footer>
+  </main>
+</body>
+</html>

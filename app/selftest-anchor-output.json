@@ -1,0 +1,67 @@
+{
+  "log": [
+    {
+      "name": "5-vault-state",
+      "data": {
+        "address": "0xec791567fede6feed862b788e207c52df3b7c96c",
+        "registered": true,
+        "pqPubKeyHash": "0x2b04339bc1a03dc5a9031297a8f911779b1ff9b268a6e1630c628540e5b5f13b",
+        "lastPolicyHash": "0xa0c81e259cbaabeb1d0488c333b17bbd8063c7fd31dfea76536e0d89d2ac6e13",
+        "anchorCount": 1,
+        "registeredBlock": 79867795,
+        "sbtFromRegistry": "0x2018bba90213522554d62f01f91581726de9a8ce",
+        "sbtAddressMatches": true,
+        "sbtBalance": 1,
+        "sbtTokenId": 1
+      }
+    },
+    {
+      "name": "5-register-digest-precompile",
+      "data": {
+        "digest": "0x1664f372a07f873ed7e3db289f0fe1699fe18b1895b6a3b94ffb95abff62c32a",
+        "valid": true
+      }
+    },
+    {
+      "name": "5-anchor-policyhash-precompile",
+      "data": {
+        "policyHash": "0xa0c81e259cbaabeb1d0488c333b17bbd8063c7fd31dfea76536e0d89d2ac6e13",
+        "valid": true
+      }
+    },
+    {
+      "name": "5-calldata",
+      "data": {
+        "registry": "0xD737eEA72d00F8516A78Eb97d00838EfC88A6cCD",
+        "sbt": "0x2018Bba90213522554D62F01f91581726De9A8CE",
+        "registerSelector": "0x27db4d2d",
+        "registerBytes": 5412,
+        "anchorSelector": "0x6b01fb02",
+        "anchorBytes": 5476
+      }
+    },
+    {
+      "name": "verdict",
+      "data": {
+        "registered": true,
+        "anchorCountIs1": true,
+        "sbtBalanceIs1": true,
+        "sbtAddressMatches": true,
+        "registerDigestAcceptedByPrecompile": true,
+        "anchorDigestAcceptedByPrecompile": true,
+        "calldataWellFormed": true,
+        "pass": true
+      }
+    }
+  ],
+  "verdict": {
+    "registered": true,
+    "anchorCountIs1": true,
+    "sbtBalanceIs1": true,
+    "sbtAddressMatches": true,
+    "registerDigestAcceptedByPrecompile": true,
+    "anchorDigestAcceptedByPrecompile": true,
+    "calldataWellFormed": true,
+    "pass": true
+  }
+}

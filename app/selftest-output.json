@@ -1,0 +1,115 @@
+{
+  "log": [
+    {
+      "name": "1-checkup",
+      "data": {
+        "address": "0xec791567fede6feed862b788e207c52df3b7c96c",
+        "chain": "X Layer mainnet (196)",
+        "balanceOkb": 0.004375480704899202,
+        "balanceHex": "0xf8b79fd231882",
+        "outgoingTxCount": 229,
+        "isContract": false,
+        "okbPriceUsd": 87.32,
+        "ethereum": {
+          "balanceEth": 0.01603927495454255,
+          "nonce": 1289
+        },
+        "items": [
+          {
+            "id": "pubkey-exposed",
+            "points": 25,
+            "status": "scored",
+            "detail": "X Layer outgoing transactions: 229. The public key is recoverable from past signatures."
+          },
+          {
+            "id": "dormant-assets",
+            "points": 0,
+            "status": "unknown",
+            "detail": "Balance present, but last-activity time needs an indexer; plain RPC cannot date dormancy. Not scored."
+          },
+          {
+            "id": "value-at-risk",
+            "points": 0,
+            "status": "scored",
+            "detail": "OKB balance $0.38 (OKB $87.32). Below the $10k tier. Token holdings not included."
+          },
+          {
+            "id": "approval-surface",
+            "points": 0,
+            "status": "unknown",
+            "detail": "Allowance scan needs a token indexer; not available in this build. Not scored."
+          },
+          {
+            "id": "cross-chain-reuse",
+            "points": 0,
+            "status": "scored",
+            "detail": "Probed 2 chains (X Layer, Ethereum); activity found on 2. The +10 rule needs ≥3 active chains; only 2 are probed in this build, so a full assessment is not possible."
+          },
+          {
+            "id": "contract-account",
+            "points": 0,
+            "status": "scored",
+            "detail": "Externally owned account (no contract code on X Layer)."
+          }
+        ],
+        "score": 25,
+        "level": "Medium",
+        "unknownCount": 2
+      }
+    },
+    {
+      "name": "2-keygen",
+      "data": {
+        "publicKeyBytes": 1952,
+        "secretKeyBytes": 4032,
+        "pubKeyHashKeccak256": "0x7318aaeb64da32a3d70fe21f91d05a14fe4b378e7d0f3ad62b9afaba61a624d1"
+      }
+    },
+    {
+      "name": "3-sign",
+      "data": {
+        "policy": "PQ Shield Vault Policy v1\nDaily transfer limit: 1,000 USDT equivalent\nWhitelist-only withdrawals: cold wallet + exchange deposit address on file\nNew payee rule: PQ-signed registration + 24h cooling period before first transfer\nRecovery: if the classical key is suspected compromised, the PQ signature on this policy is the authoritative ownership statement",
+        "msgBytes": 356,
+        "sigBytes": 3309,
+        "sigHashKeccak256": "0xee591a9217ab616d495fb85b42770b365c0d8759e5369ed0774aa77feee75b32",
+        "localVerify": true,
+        "localVerifyTampered": false
+      }
+    },
+    {
+      "name": "4-mainnet-verify-valid",
+      "data": {
+        "valid": true,
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "calldataBytes": 5617
+      }
+    },
+    {
+      "name": "4-mainnet-verify-tampered",
+      "data": {
+        "valid": false,
+        "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "calldataBytes": 5617
+      }
+    },
+    {
+      "name": "verdict",
+      "data": {
+        "checkupScore": 25,
+        "checkupLevel": "Medium",
+        "localVerify": true,
+        "mainnetValid": true,
+        "mainnetTamperedRejected": true,
+        "pass": true
+      }
+    }
+  ],
+  "verdict": {
+    "checkupScore": 25,
+    "checkupLevel": "Medium",
+    "localVerify": true,
+    "mainnetValid": true,
+    "mainnetTamperedRejected": true,
+    "pass": true
+  }
+}
