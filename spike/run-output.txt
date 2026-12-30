@@ -1,0 +1,32 @@
+{
+  "library": "@noble/post-quantum (version read from node_modules/package.json = 0.6.1)",
+  "scheme": "ML-DSA-65 (FIPS 204)",
+  "policyMessage": "PQShield Vault Policy v1 | owner=demo | dailyLimit=100 USDT | requirePQSig=true | created=2026-12-30",
+  "publicKeyBytes": 1952,
+  "secretKeyBytes": 4032,
+  "signatureBytes": 3309,
+  "localVerifyValid": true,
+  "localVerifyTampered": false,
+  "pubKeyHashKeccak256": "0x662eb997991504e27bacccef6d35ace322385439b954deb590edde393664ddb6",
+  "precompileCalldataBytes": 5361,
+  "probes": {
+    "mainnet": {
+      "rpc": "https://rpc.xlayer.tech",
+      "chainId": "0xc4",
+      "blockNumber": "0x4c2ac95",
+      "getCodeMlDsa": "0x",
+      "getCodeSlhDsa": "0x",
+      "callValidSig": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "callTamperedSig": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "testnet": {
+      "rpc": "https://testrpc.xlayer.tech/terigon",
+      "chainId": "0x7a0",
+      "blockNumber": "0x2fda4d0",
+      "getCodeMlDsa": "0x",
+      "getCodeSlhDsa": "0x",
+      "callValidSig": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "callTamperedSig": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}
